@@ -1,19 +1,186 @@
 
-const stages=[
- {title:"In Midfield",text:"Your team has the ball. What do you do?",choices:[
-  ["Pass to a teammate","Passing","team"],
-  ["Dribble past a defender","Dribbling","solo"],
-  ["Try a long ball","Passing","risk"]]},
- {title:"In the Final Third",text:"You are near the opponent's goal. Choose your move.",choices:[
-  ["Shoot at goal","Shooting","shot"],
-  ["Play a through ball","Passing","team"],
-  ["Cross into the box","Passing","risk"]]},
- {title:"Free Kick!",text:"You have a free kick! Choose how to take it.",choices:[
-  ["Powerful shot","Shooting","shot"],
-  ["Curl it around the wall","Shooting","curl"],
-  ["Pass to a teammate","Passing","team"]]},
- {title:"Defending",text:"The other team is attacking. How do you defend?",choices:[
-  ["Press the attacker","Physical","risk"],
-  ["Try to tackle","Defending","tackle"],
-  ["Hold your position","Defending","safe"]]}
+// CHAMPIONS LEAGUE AND LEAGUE SYSTEM
+
+const leagueClubs = [
+  "Your Club",
+  "Harbor FC",
+  "Riverside United",
+  "Metro City",
+  "Royal Athletic",
+  "Capital FC",
+  "Northside FC",
+  "Valley Town",
+  "Eastside Rovers",
+  "Mountain Athletic"
 ];
+
+let leagueTable = leagueClubs.map((club, i) => ({
+  name: club,
+  played: 0,
+  wins: 0,
+  draws: 0,
+  losses: 0,
+  points: 0,
+  goalsFor: 0,
+  goalsAgainst: 0
+}));
+
+let championsLeague = {
+  qualified: false,
+  stage: "Not qualified",
+  group: [],
+  round: 0,
+  finished: false
+};
+
+function sortLeague() {
+  leagueTable.sort((a, b) =>
+    b.points - a.points ||
+    (b.goalsFor - b.goalsAgainst) -
+    (a.goalsFor - a.goalsAgainst)
+  );
+}
+
+function updateQualification() {
+  sortLeague();
+
+  const position = leagueTable.findIndex(
+    c => c.name === game.club
+  ) + 1;
+
+  championsLeague.qualified = position >= 1 && position <= 4;
+
+  if (position >= 1 && position <= 4) {
+    championsLeague.stage = "Champions League";
+  } else if (position >= 5 && position <= 6) {
+    championsLeague.stage = "European Competition";
+  } else {
+    championsLeague.stage = "Not qualified";
+  }
+}
+
+function playLeagueRound() {
+  leagueTable.forEach(club => {
+    if (club.played >= 18) return;
+
+    let opponentGoals = Math.floor(Math.random() * 4);
+    let clubGoals = Math.floor(Math.random() * 4);
+
+    club.played++;
+    club.goalsFor += clubGoals;
+    club.goalsAgainst += opponentGoals;
+
+    if (clubGoals > opponentGoals) {
+      club.wins++;
+      club.points += 3;
+    } else if (clubGoals === opponentGoals) {
+      club.draws++;
+      club.points++;
+    } else {
+      club.losses++;
+    }
+  });
+
+  sortLeague();
+  updateQualification();
+
+  addNews("League results completed. Your club is in position " +
+    (leagueTable.findIndex(c => c.name === game.club) + 1) + ".");
+
+  renderLeague();
+}
+
+function renderLeague() {
+  const box = document.getElementById("leagueTable");
+
+  if (!box) return;
+
+  sortLeague();
+  updateQualification();
+
+  box.innerHTML = `
+    <h3>League Standings</h3>
+    <p>Top 4: Champions League qualification</p>
+    <p>5th–6th: European competition</p>
+    <table style="width:100%;text-align:center">
+      <tr>
+        <th>Pos</th><th>Club</th><th>P</th><th>W</th>
+        <th>D</th><th>L</th><th>Pts</th>
+      </tr>
+      ${leagueTable.map((c,i) => `
+        <tr>
+          <td>${i+1}</td>
+          <td>${c.name}</td>
+          <td>${c.played}</td>
+          <td>${c.wins}</td>
+          <td>${c.draws}</td>
+          <td>${c.losses}</td>
+          <td><b>${c.points}</b></td>
+        </tr>
+      `).join("")}
+    </table>
+    <h3>${game.club}: ${championsLeague.stage}</h3>
+    <button onclick="playLeagueRound()">Play League Round</button>
+  `;
+}
+
+function startUCL() {
+  updateQualification();
+
+  if (!championsLeague.qualified) {
+    alert("Your club must finish in the top 4 to qualify!");
+    return;
+  }
+
+  championsLeague.stage = "Group Stage";
+  championsLeague.group = [
+    "Your Club", "European Giants", "City Athletic",
+    "Continental FC"
+  ];
+  championsLeague.round = 0;
+  championsLeague.finished = false;
+
+  addNews("Your club qualified for the Champions League!");
+  renderUCL();
+}
+
+function renderUCL() {
+  const box = document.getElementById("uclContent");
+  if (!box) return;
+
+  box.innerHTML = `
+    <div class="card">
+      <h3>🏆 Champions League</h3>
+      <p>Stage: ${championsLeague.stage}</p>
+      <p>Group: ${championsLeague.group.join(", ")}</p>
+      <button onclick="playUCLMatch()">Play Next Match</button>
+    </div>
+  `;
+}
+
+function playUCLMatch() {
+  if (championsLeague.finished) return;
+
+  let yourGoals = Math.floor(Math.random() * 4);
+  let theirGoals = Math.floor(Math.random() * 4);
+
+  addNews("Champions League: Your Club " +
+    yourGoals + " - " + theirGoals + " Opponents.");
+
+  championsLeague.round++;
+
+  if (championsLeague.round === 3) {
+    championsLeague.stage = "Knockout Round";
+  } else if (championsLeague.round === 4) {
+    championsLeague.stage = "Quarter-Final";
+  } else if (championsLeague.round === 5) {
+    championsLeague.stage = "Semi-Final";
+  } else if (championsLeague.round === 6) {
+    championsLeague.stage = "Final";
+  } else if (championsLeague.round >= 7) {
+    championsLeague.finished = true;
+    championsLeague.stage = "Tournament Complete";
+  }
+
+  renderUCL();
+}
