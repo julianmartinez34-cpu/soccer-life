@@ -1,76 +1,314 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soccer Life</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1421;--panel:#162438;--panel2:#20334c;--line:#344b67;--green:#38d98a;--muted:#aab9cb}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1421,#10352b);color:#f5f8fc;font:16px system-ui,Arial,sans-serif}
-header{text-align:center;padding:24px 14px;background:#102c28;border-bottom:1px solid var(--line)}h1{font-size:clamp(30px,6vw,44px);margin:0}header p{margin:5px;color:#c3d8d0}
-main{max-width:1050px;margin:18px auto;padding:0 14px 35px}.top,.grid,.stats{display:grid;gap:10px}.top{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.stats{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
-.panel,.stat,.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:21px;display:block;margin-top:3px}
-nav,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}button,select{background:var(--panel2);border:1px solid #49617d;color:white;border-radius:9px;padding:10px 12px;font-weight:650}button{cursor:pointer}button:hover{border-color:var(--green)}button.primary{background:#16794f;border-color:#38d98a}button:disabled{opacity:.45;cursor:not-allowed}
-section{display:none}.active{display:block}h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:0 0 7px}.muted,small{color:var(--muted)}.line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}.bar{height:8px;background:#293c54;border-radius:8px;overflow:hidden;margin-top:7px}.bar span{display:block;height:100%;background:var(--green)}.notice{background:#173c31;border:1px solid #2b805e;padding:10px;border-radius:10px;margin:10px 0}.news{padding:9px 0;border-bottom:1px solid var(--line)}.fixture{padding:8px 0;border-bottom:1px solid var(--line)}
-@media(max-width:620px){.top{grid-template-columns:repeat(2,1fr)}main{padding:0 10px 30px}}
+:root{--bg:#071426;--panel:#12243b;--panel2:#192f49;--green:#35d18a;--blue:#55a8ff;--muted:#9bb0c8;--line:#29425e}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#173657,#071426 65%);color:#f4f8ff;font:15px Arial,sans-serif}
+header{padding:22px 16px;text-align:center;background:#09182b;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:30px;letter-spacing:1px}header p{color:var(--muted);margin:7px 0 0}
+main{max-width:1100px;margin:18px auto;padding:0 14px}
+.topbar,.nav,.row,.stats,.actions{display:flex;gap:10px;flex-wrap:wrap}
+.topbar{justify-content:space-between;align-items:center;margin-bottom:14px}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+button{border:1px solid #385575;background:var(--panel2);color:white;padding:11px 15px;border-radius:10px;font-weight:bold;cursor:pointer}
+button:hover{border-color:var(--green);transform:translateY(-1px)}
+button.primary{background:var(--green);color:#062316;border-color:var(--green)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+section{display:none;background:rgba(18,36,59,.94);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:15px}
+section.active{display:block}
+h2{margin:0 0 14px;font-size:22px}h3{margin:0 0 9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:#0d1d31;border:1px solid var(--line);border-radius:13px;padding:14px}
+.muted{color:var(--muted)}.big{font-size:28px;font-weight:bold}.green{color:var(--green)}
+.stat{margin:10px 0}.statline{display:flex;justify-content:space-between;margin-bottom:5px}
+.bar{height:9px;background:#263b53;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#35d18a,#70e8b0);border-radius:10px}
+.actions{margin-top:12px}.newsitem{padding:11px 0;border-bottom:1px solid var(--line)}.newsitem:last-child{border:0}
+.choice{width:100%;text-align:left;margin:5px 0}.score{font-size:34px;font-weight:bold;text-align:center;margin:12px}
+small{color:var(--muted)}footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:600px){header h1{font-size:25px}.topbar{justify-content:center}section{padding:13px}}
 </style>
 </head>
 <body>
-<header><h1>⚽ SOCCER LIFE</h1><p>Build your career. Earn your place. Become a legend.</p></header>
+<header>
+<h1>⚽ SOCCER LIFE</h1>
+<p>Build your career. Train hard. Become a legend.</p>
+</header>
 <main>
-<div class="top">
- <div class="stat"><small>PLAYER OVR</small><strong id="ovr">50</strong></div>
- <div class="stat"><small>CLUB</small><strong id="club">Youth Academy FC</strong></div>
- <div class="stat"><small>CAREER CLOCK</small><strong id="clock">Day 1 · 7:00 AM</strong></div>
- <div class="stat"><small>ENERGY / COINS</small><strong id="wallet">100 / 100</strong></div>
+<div class="topbar">
+<div class="pill">📅 <b id="day">Day 1</b> · 🕒 <b id="clock">08:00</b></div>
+<div class="pill">🏟️ <b id="club">Free Agent</b></div>
+<div class="pill">⭐ OVR <b id="ovr">50</b> · 💰 $<b id="money">0</b></div>
 </div>
 <nav>
-<button class="primary" data-tab="home">Dashboard</button><button data-tab="stats">Player Stats</button><button data-tab="schedule">Daily Schedule</button><button data-tab="match">Match Day</button><button data-tab="training">Training</button><button data-tab="offers">Club Offers</button><button data-tab="cup">Tournaments</button><button data-tab="news">Career News</button>
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('training')">🏋️ Training</button>
+<button onclick="show('match')">⚽ Match Day</button>
+<button onclick="show('offers')">📄 Club Offers</button>
+<button onclick="show('tournaments')">🏆 Tournaments</button>
+<button onclick="show('news')">📰 News</button>
 </nav>
+
 <section id="home" class="active">
- <div class="panel"><h2>Career Dashboard</h2><p>Welcome to your career. Make every day count!</p><div class="grid">
- <div class="tile"><h3>Coach happiness</h3><strong id="coach">70%</strong><div class="bar"><span id="coachbar" style="width:70%"></span></div></div>
- <div class="tile"><h3>Teammate happiness</h3><strong id="team">70%</strong><div class="bar"><span id="teambar" style="width:70%"></span></div></div>
- <div class="tile"><h3>Daily salary</h3><strong id="salary">50 coins</strong><p class="muted">Paid when the in-game day ends.</p></div>
- </div></div>
- <div class="panel" style="margin-top:12px"><h2>Quick actions</h2><div class="actions"><button onclick="tab('training')">Train player</button><button onclick="tab('match')">Play a match</button><button onclick="tab('offers')">Club offers</button></div></div>
+<h2>Player Career</h2>
+<div class="grid">
+<div class="card"><small>PLAYER OVERALL</small><div class="big green" id="homeOvr">50 OVR</div><p class="muted">Your overall rating improves as your stats grow.</p></div>
+<div class="card"><small>ENERGY</small><div class="big" id="energy">100%</div><div class="bar"><span id="energyBar" style="width:100%"></span></div></div>
+<div class="card"><small>COACH HAPPINESS</small><div class="big" id="coach">60%</div><div class="bar"><span id="coachBar" style="width:60%"></span></div></div>
+<div class="card"><small>TEAMMATE HAPPINESS</small><div class="big" id="team">60%</div><div class="bar"><span id="teamBar" style="width:60%"></span></div></div>
+</div>
+<h3 style="margin-top:20px">Your Player Stats</h3>
+<div class="grid" id="stats"></div>
+<div class="card" style="margin-top:14px">
+<h3>Career Information</h3>
+<p>Goals: <b id="goals">0</b> · Matches: <b id="matches">0</b> · Match rating: <b id="rating">—</b></p>
+<p>Daily salary: <b id="salary">$0</b></p>
+</div>
+<div class="actions">
+<button onclick="rest()">😴 Rest (2 hours)</button>
+<button onclick="endDay()" class="primary">🌙 Sleep / End Day</button>
+</div>
+<p class="muted">Activities use game time. Your salary is paid only when you end the day.</p>
 </section>
-<section id="stats"><div class="panel"><h2>Player Stats</h2><div id="statslist" class="stats"></div><p class="muted">OVR is the rounded average of your seven main stats.</p><h3>Experience: <span id="xp">0</span> XP</h3></div></section>
-<section id="schedule"><div class="panel"><h2>Daily Schedule</h2><p class="muted">The clock moves only when you complete an activity or play a match.</p><div class="actions">
-<button onclick="activity('Team training')">Team training · 2h</button><button onclick="activity('Gym')">Gym · 1h 30m</button><button onclick="activity('Recovery')">Recovery · 1h</button><button onclick="activity('Team meeting')">Team meeting · 45m</button><button onclick="activity('Individual practice')">Individual practice · 1h</button><button onclick="activity('Media interview')">Media interview · 30m</button><button onclick="activity('Medical check')">Medical check · 30m</button><button onclick="activity('Rest')">Rest · 2h</button></div></div></section>
-<section id="training"><div class="panel"><h2>Training Ground</h2><p>Choose a stat to improve. Training costs 10 coins, 15 energy and 2 hours.</p><select id="statchoice"><option>Pace</option><option>Shooting</option><option>Finishing</option><option>Passing</option><option>Dribbling</option><option>Defending</option><option>Stamina</option></select><div class="actions"><button class="primary" onclick="trainStat()">Train selected stat (+3)</button><button onclick="activity('Gym')">Gym session (+1 stamina)</button><button onclick="activity('Individual practice')">Individual practice</button></div></div></section>
-<section id="match"><div class="panel"><h2>Match Day</h2><p id="matchinfo">Starting a match takes 2 hours 30 minutes.</p><button class="primary" onclick="startMatch()">Start match (2h 30m)</button><div id="matchplay"></div></div></section>
-<section id="offers"><div class="panel"><h2>Club Offers</h2><p class="muted">Offers require a minimum OVR and expire after three career days.</p><button onclick="generateOffers()">Check for offers</button><div id="offerlist"></div></div></section>
-<section id="cup"><div class="panel"><h2>Champions Cup</h2><p>Eight teams compete in a knockout tournament. AI results appear in Career News.</p><div class="actions"><button class="primary" onclick="enterCup()">Enter / start tournament</button><button onclick="playCupMatch()">Play my next cup match</button></div><div id="cupstate"></div></div></section>
-<section id="news"><div class="panel"><h2>Career News</h2><div id="newslist"></div></div></section>
-</main><footer style="text-align:center;color:#aab9cb;padding:15px">Soccer Life · Saved automatically on this device.</footer>
+
+<section id="training">
+<h2>Training Ground</h2>
+<p class="muted">Training improves your stats but uses energy and time.</p>
+<div class="grid" id="trainingOptions"></div>
+</section>
+
+<section id="match">
+<h2>Match Day</h2>
+<div id="matchContent">
+<div class="card">
+<h3>Ready for a match?</h3>
+<p>Make decisions during the game. Your stats affect how well you perform.</p>
+<p class="muted">A match takes 90 minutes of game time and uses energy.</p>
+<button class="primary" onclick="startMatch()">▶ Start Match</button>
+</div>
+</div>
+</section>
+
+<section id="offers">
+<h2>Club Offers</h2>
+<p class="muted">Different clubs may offer you a contract. Better clubs usually pay more.</p>
+<button onclick="newOffers()">🔄 Find New Offers</button>
+<div class="grid" id="offerList" style="margin-top:13px"></div>
+</section>
+
+<section id="tournaments">
+<h2>Tournaments</h2>
+<div class="card">
+<h3>🏆 League Tournament</h3>
+<p>Play your tournament match and see how the other teams perform.</p>
+<button class="primary" onclick="playTournament()">Play Tournament Round</button>
+</div>
+<div id="tournamentResults" style="margin-top:14px"></div>
+</section>
+
+<section id="news">
+<h2>Soccer News</h2>
+<div id="newsList"></div>
+</section>
+<footer>Soccer Life · Your career, your choices.</footer>
+</main>
+
 <script>
-const KEY='soccerLifeNewsCareerSave1';
-const fresh=()=>({day:1,minutes:420,energy:100,coins:100,club:'Youth Academy FC',salary:50,stats:{Pace:50,Shooting:50,Finishing:50,Passing:50,Dribbling:50,Defending:50,Stamina:50},coach:70,team:70,xp:0,news:['Your professional journey begins at Youth Academy FC.'],offers:[],match:null,cup:null});
-let s;try{s={...fresh(),...JSON.parse(localStorage.getItem(KEY)||'{}')};s.stats={...fresh().stats,...(s.stats||{})}}catch(e){s=fresh()}
-const clubs=[['Forest Town FC',75,60],['Riverside United',100,65],['Metro City FC',175,70],['Royal Athletic',250,75],['Legends FC',400,82],['National Stars',600,90],['Harbor Athletic',125,68]];
-const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rand=n=>Math.floor(Math.random()*n);
-function ovr(){return Math.round(Object.values(s.stats).reduce((a,b)=>a+b,0)/7)}
-function clock(){let h=Math.floor(s.minutes/60),m=s.minutes%60;return `Day ${s.day} · ${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`}
-function news(t){s.news.unshift(`Day ${s.day}: ${t}`);s.news=s.news.slice(0,35)}
-function advance(min){s.minutes+=min;if(s.minutes>=1440){s.coins+=s.salary;news(`Daily salary received: ${s.salary} coins.`);s.day++;s.minutes=420;s.energy=clamp(s.energy+25,0,100);s.offers=s.offers.filter(o=>s.day-o.day<3);news(`Day ${s.day} begins. Energy restored.`)}}
-function save(){localStorage.setItem(KEY,JSON.stringify(s));render()}
-function tab(id){document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('primary',b.dataset.tab===id))}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
-function activity(name){let a={ 'Team training':[120,22,15],Gym:[90,25,8],Recovery:[60,-25,0],'Team meeting':[45,3,3],'Individual practice':[60,15,8],'Media interview':[30,2,2],'Medical check':[30,-5,0],Rest:[120,-30,0]}[name];if(s.energy<a[1])return alert('Not enough energy. Try recovery or rest.');s.energy=clamp(s.energy-a[1],0,100);s.xp+=a[2];if(name==='Team training')s.coach=clamp(s.coach+2,0,100);if(name==='Team meeting')s.team=clamp(s.team+3,0,100);if(name==='Media interview'){s.coach=clamp(s.coach+1,0,100);s.team=clamp(s.team+1,0,100)}if(name==='Gym')s.stats.Stamina=clamp(s.stats.Stamina+1,1,99);if(name==='Recovery'||name==='Rest'||name==='Medical check')s.energy=clamp(s.energy+Math.abs(a[1]),0,100);advance(a[0]);news(`${name} completed.`);save()}
-function trainStat(){let k=$('statchoice').value;if(s.coins<10||s.energy<15)return alert('You need 10 coins and 15 energy.');if(s.stats[k]>=99)return alert('That stat is already at its maximum.');s.coins-=10;s.energy-=15;s.stats[k]=clamp(s.stats[k]+3,1,99);s.xp+=10;advance(120);news(`${k} training completed. ${k} increased by 3.`);save()}
-function startMatch(){if(s.match)return alert('Finish your current match first.');if(s.energy<20)return alert('You need at least 20 energy. Try recovery.');advance(150);s.energy-=20;let opp=clamp(55+Math.floor(s.day*.8)+Math.floor(ovr()*.25),55,95);s.match={opp,step:0,goals:0,success:0,fail:0,against:0};news(`Match started against a team rated ${opp}.`);save();renderMatch()}
-const choices=[['Through ball','Short pass','Dribble'],['Place shot','Shoot quickly','Pass'],['Skill move','Safe pass','Sprint into space'],['Tackle','Track run','Intercept'],['Cross-field pass','Long shot','Dribble into box']];
-const keys=[['Passing','Passing','Dribbling'],['Finishing','Shooting','Passing'],['Dribbling','Passing','Pace'],['Defending','Defending','Defending'],['Passing','Shooting','Dribbling']];
-function renderMatch(){let m=s.match;if(!m){$('matchplay').innerHTML='';return}if(m.step>=5){let rating=clamp(6+m.success*.65-m.fail*.5+m.goals*.5,1,10).toFixed(1);$('matchplay').innerHTML=`<div class="notice"><h3>Full time: You ${m.goals}–${m.against} Opponents</h3>Match rating: ${rating}/10 · Successful actions: ${m.success}/5<p>Match complete! Your performance has affected team morale.</p><button onclick="finishMatch()">Continue career</button></div>`;return}
-$('matchplay').innerHTML=`<div class="notice"><b>Decision ${m.step+1} of 5</b><p>Score: You ${m.goals}–${m.against} Opponents</p><p>Choose your next move:</p><div class="actions">${choices[m.step].map((c,i)=>`<button onclick="decision(${i})">${c}</button>`).join('')}</div></div>`}
-function decision(i){let m=s.match,stat=keys[m.step][i],risk=[1,1.25,.85][i],chance=clamp((.18+s.stats[stat]/100*.58-(m.opp/100)*.28)*(.7+s.energy/330)/risk,.08,.88);let ok=Math.random()<chance;if(ok){m.success++;s.coach=clamp(s.coach+2,0,100);s.team=clamp(s.team+2,0,100);if(m.step===1&&Math.random()<clamp(.25+s.stats.Finishing/180-m.opp/300,.08,.65)){m.goals++;news('GOAL! You scored in your match!')}}else{m.fail++;s.coach=clamp(s.coach-2,0,100)}if(Math.random()<.12)m.against++;s.energy=clamp(s.energy-4,0,100);m.step++;save();renderMatch()}
-function finishMatch(){let m=s.match,r=clamp(6+m.success*.65-m.fail*.5+m.goals*.5,1,10);s.xp+=Math.round(r*5);news(`Full time: ${m.goals}-${m.against}. Match rating ${r.toFixed(1)}/10.`);s.match=null;save()}
-function generateOffers(){let eligible=clubs.filter(c=>c[2]<=ovr()&&c[0]!==s.club&&!s.offers.some(o=>o.name===c[0]));if(!eligible.length){alert('No new clubs are ready to offer you a contract yet. Improve your OVR and check again later.');return}let chosen=eligible.sort(()=>Math.random()-.5).slice(0,Math.min(3,eligible.length));chosen.forEach(c=>s.offers.push({name:c[0],salary:c[1],day:s.day}));news(`New club interest: ${chosen.map(c=>c[0]).join(', ')}.`);save()}
-function sign(name){let o=s.offers.find(x=>x.name===name);if(!o)return;s.club=o.name;s.salary=o.salary;s.offers=s.offers.filter(x=>x.name!==name);news(`You signed for ${s.club}. Daily salary: ${s.salary} coins.`);save()}
-function reject(name){s.offers=s.offers.filter(x=>x.name!==name);save()}
-function enterCup(){if(s.cup)return alert('You are already in a tournament.');let teams=['You','Metro City AI','Royal Athletic AI','Legends FC AI','Riverside United AI','Forest Town AI','National Stars AI','Harbor Athletic AI'];let shuffled=teams.sort(()=>Math.random()-.5);s.cup={round:1,teams:shuffled,done:false,eliminated:false,played:false,fixtures:[]};for(let i=0;i<8;i+=2){let a=shuffled[i],b=shuffled[i+1];if(a!=='You'&&b!=='You'){let x=rand(4),y=rand(4);s.cup.fixtures.push(`${a} ${x}-${y} ${b}`);news(`Champions Cup: ${a} ${x}-${y} ${b}.`) }else s.cup.userOpponent=a==='You'?b:a}news('You entered the Champions Cup.');save()}
-function playCupMatch(){let c=s.cup;if(!c)return alert('Enter the tournament first.');if(c.done||c.eliminated)return alert('Your tournament run is over.');if(c.played)return alert('You have already played this round.');let opp=clamp(65+rand(20),60,90),your=rand(4)+(ovr()>opp?1:0),their=rand(4);if(your===their)your++;c.played=true;news(`Champions Cup: You ${your}-${their} ${c.userOpponent}.`);if(your>their){s.coins+=20;s.xp+=20;c.round++;if(c.round===4){c.done=true;s.coins+=300;s.xp+=100;news('YOU WON THE CHAMPIONS CUP! Prize: 300 coins and 100 XP.')}else{c.userOpponent=['Royal Athletic AI','Legends FC AI','National Stars AI'][rand(3)];news('You advanced to the next round!')}}else{c.eliminated=true;news('You were knocked out of the Champions Cup.')}save()}
-function render(){let ov=ovr();$('ovr').textContent=ov;$('club').textContent=s.club;$('clock').textContent=clock();$('wallet').textContent=`${s.energy} / ${s.coins}`;$('coach').textContent=s.coach+'%';$('team').textContent=s.team+'%';$('coachbar').style.width=s.coach+'%';$('teambar').style.width=s.team+'%';$('salary').textContent=s.salary+' coins';$('xp').textContent=s.xp;$('statslist').innerHTML=Object.entries(s.stats).map(([k,v])=>`<div class="tile"><div class="line"><b>${k}</b><b>${v}</b></div><div class="bar"><span style="width:${v}%"></span></div></div>`).join('');$('offerlist').innerHTML=s.offers.length?s.offers.map(o=>`<div class="fixture"><b>${o.name}</b> · ${o.salary} coins/day · expires in ${Math.max(0,3-(s.day-o.day))} days<div class="actions"><button class="primary" onclick="sign('${o.name}')">Sign</button><button onclick="reject('${o.name}')">Reject</button></div></div>`).join(''):'<p class="muted">No current offers. Check again as your career progresses.</p>';$('newslist').innerHTML=s.news.map(n=>`<div class="news">${n}</div>`).join('');$('cupstate').innerHTML=!s.cup?'<p class="muted">No active tournament.</p>':`<p>Round: ${Math.min(s.cup.round,4)} / 4 · ${s.cup.done?'Champion':s.cup.eliminated?'Eliminated':'In progress'}</p><p>Your opponent: ${s.cup.userOpponent||'Not set'}</p>${s.cup.fixtures.map(x=>`<div class="fixture">${x}</div>`).join('')}`;renderMatch()}
+const statNames=["Pace","Shooting","Passing","Dribbling","Defending","Physical"];
+const trainingData=[
+ ["Pace","Sprint Training",60,30],
+ ["Shooting","Finishing Practice",60,30],
+ ["Passing","Passing Drills",45,25],
+ ["Dribbling","Dribbling Course",60,30],
+ ["Defending","Defensive Drills",45,25],
+ ["Physical","Strength Training",60,30]
+];
+const clubs=[
+ {name:"Harbor FC",pay:120,level:48},
+ {name:"Riverside United",pay:180,level:52},
+ {name:"Metro City",pay:260,level:58},
+ {name:"Royal Athletic",pay:400,level:66},
+ {name:"Capital FC",pay:550,level:72},
+ {name:"World Stars",pay:850,level:82}
+];
+let game=loadGame()||{
+ day:1,minutes:480,money:0,salary:0,club:"Free Agent",
+ stats:{Pace:50,Shooting:50,Passing:50,Dribbling:50,Defending:50,Physical:50},
+ energy:100,coach:60,team:60,goals:0,matches:0,rating:0,
+ news:["Welcome to Soccer Life! Your career starts today."],
+ offers:[],tournamentRound:0,match:null
+};
+function loadGame(){try{return JSON.parse(localStorage.getItem("soccerLifeCareerSave2"))}catch(e){return null}}
+function save(){localStorage.setItem("soccerLifeCareerSave2",JSON.stringify(game))}
+function ovr(){return Math.round(statNames.reduce((a,s)=>a+game.stats[s],0)/6)}
+function clamp(n){return Math.max(0,Math.min(100,n))}
+function timeText(){return String(Math.floor(game.minutes/60)%24).padStart(2,"0")+":"+String(game.minutes%60).padStart(2,"0")}
+function addNews(t){game.news.unshift("Day "+game.day+": "+t);game.news=game.news.slice(0,35)}
+function show(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ render();
+}
+function spend(mins,energy){
+ if(game.minutes+mins>1320){alert("It's too late to do that today. End the day and get some rest.");return false}
+ if(game.energy<energy){alert("You are too tired. Rest to recover energy.");return false}
+ game.minutes+=mins;game.energy=clamp(game.energy-energy);return true;
+}
+function render(){
+ document.getElementById("day").textContent="Day "+game.day;
+ document.getElementById("clock").textContent=timeText();
+ document.getElementById("club").textContent=game.club;
+ document.getElementById("ovr").textContent=ovr();
+ document.getElementById("money").textContent=game.money;
+ document.getElementById("homeOvr").textContent=ovr()+" OVR";
+ document.getElementById("energy").textContent=game.energy+"%";
+ document.getElementById("energyBar").style.width=game.energy+"%";
+ document.getElementById("coach").textContent=game.coach+"%";
+ document.getElementById("coachBar").style.width=game.coach+"%";
+ document.getElementById("team").textContent=game.team+"%";
+ document.getElementById("teamBar").style.width=game.team+"%";
+ document.getElementById("goals").textContent=game.goals;
+ document.getElementById("matches").textContent=game.matches;
+ document.getElementById("rating").textContent=game.rating?game.rating.toFixed(1)+"/10":"—";
+ document.getElementById("salary").textContent="$"+game.salary;
+ document.getElementById("stats").innerHTML=statNames.map(s=>`<div class="card stat"><div class="statline"><b>${s}</b><b>${game.stats[s]}</b></div><div class="bar"><span style="width:${game.stats[s]}%"></span></div></div>`).join("");
+ document.getElementById("trainingOptions").innerHTML=trainingData.map(([stat,name,mins,cost])=>`<div class="card"><h3>${name}</h3><p>Improve ${stat} · ${mins} minutes · 20 energy</p><button onclick="train('${stat}',${mins})">Train ${stat}</button></div>`).join("");
+ document.getElementById("newsList").innerHTML=game.news.map(n=>`<div class="newsitem">${escapeText(n)}</div>`).join("");
+ document.getElementById("offerList").innerHTML=game.offers.length?game.offers.map((o,i)=>`<div class="card"><h3>${o.name}</h3><p>Club level: ${o.level} OVR</p><p>Daily pay: <b class="green">$${o.pay}</b></p><button onclick="signClub(${i})">Sign Contract</button></div>`).join(""):'<p class="muted">No offers yet. Press Find New Offers.</p>';
+ save();
+}
+function escapeText(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function train(stat,mins){
+ if(!spend(mins,20))return;
+ let gain=game.stats[stat]<65?2:1;
+ game.stats[stat]=clamp(game.stats[stat]+gain);
+ game.coach=clamp(game.coach+1);
+ addNews("You completed "+stat+" training. "+stat+" increased by "+gain+".");
+ render();
+}
+function rest(){
+ if(!spend(120,0))return;
+ game.energy=clamp(game.energy+45);
+ addNews("You rested and recovered energy.");
+ render();
+}
+function endDay(){
+ if(!confirm("End the day and collect your salary?"))return;
+ game.money+=game.salary;
+ if(game.salary)addNews("You received your daily salary of $"+game.salary+".");
+ game.day++;game.minutes=480;game.energy=100;
+ addNews("A new day begins. You are ready for training.");
+ render();
+}
+function newOffers(){
+ let shuffled=[...clubs].sort(()=>Math.random()-.5);
+ game.offers=shuffled.slice(0,3).map(c=>({...c}));
+ addNews("New club offers have arrived.");
+ render();
+}
+function signClub(i){
+ let o=game.offers[i];if(!o)return;
+ if(!confirm("Sign for "+o.name+"? Daily pay: $"+o.pay))return;
+ game.club=o.name;game.salary=o.pay;game.offers=[];
+ addNews("You signed a contract with "+o.name+"! Your daily salary is $"+o.pay+".");
+ render();
+}
+function startMatch(){
+ if(game.minutes+90>1320){alert("Not enough time left today. End the day first.");return}
+ if(game.energy<25){alert("You need more energy before playing.");return}
+ game.minutes+=90;game.energy=clamp(game.energy-25);
+ game.matches++;
+ game.match={stage:0,score:0,opponent:Math.floor(Math.random()*3)+Math.max(1,Math.round(ovr()/35)),rating:5,done:false};
+ addNews("Match started against "+["Northside FC","Valley Town","Eastside Rovers","Mountain Athletic"][Math.floor(Math.random()*4)]+".");
+ renderMatch();
+}
+const stages=[
+ {title:"In Midfield",text:"Your team has the ball. What do you do?",choices:[
+  ["Pass to a teammate","Passing", "team"],
+  ["Dribble past a defender","Dribbling","solo"],
+  ["Try a long ball","Passing","risk"]]},
+ {title:"In the Final Third",text:"You are near the opponent's goal. Choose your move.",choices:[
+  ["Shoot at goal","Shooting","shot"],
+  ["Play a through ball","Passing","team"],
+  ["Cross into the box","Passing","risk"]]},
+ {title:"Defending",text:"The other team is attacking. How do you defend?",choices:[
+  ["Press the attacker","Physical","risk"],
+  ["Try to tackle","Defending","tackle"],
+  ["Hold your position","Defending","safe"]]}
+];
+function renderMatch(){
+ let m=game.match;
+ if(!m)return;
+ let box=document.getElementById("matchContent");
+ if(m.done){
+  box.innerHTML=`<div class="card"><h3>Full Time!</h3><div class="score">${m.score} - ${m.opponent}</div><p>Your match rating: <b>${m.rating.toFixed(1)}/10</b></p><p>${m.score>m.opponent?"Great win!":m.score===m.opponent?"It's a draw.":"The team lost this match."}</p><button onclick="finishMatch()">Finish Match</button></div>`;
+  return;
+ }
+ let s=stages[m.stage];
+ box.innerHTML=`<div class="card"><small>MATCH IN PROGRESS · DECISION ${m.stage+1} OF 3</small><h3>${s.title}</h3><p>${s.text}</p><div class="score">${m.score} - ${m.opponent}</div>${s.choices.map((c,i)=>`<button class="choice" onclick="makeChoice(${i})">${c[0]}</button>`).join("")}</div>`;
+}
+function makeChoice(i){
+ let m=game.match;if(!m||m.done)return;
+ let c=stages[m.stage].choices[i],stat=game.stats[c[1]];
+ let chance=clamp(35+(stat-50)*1.2+(game.energy-50)*.15);
+ if(c[2]==="safe")chance+=15;
+ let success=Math.random()*100<chance;
+ if(success){
+  m.rating+=1.1;
+  if(c[2]==="shot"||c[2]==="solo"&&Math.random()<.35){
+   m.score++;game.goals++;game.coach=clamp(game.coach+5);
+   addNews("GOAL! You scored during your match!");
+  }else if(c[2]==="team"){
+   game.team=clamp(game.team+5);
+   addNews("You made a successful pass. Your teammates are happy.");
+  }else addNews("Your decision worked. Your team gained an advantage.");
+ }else{
+  m.rating-=.8;
+  if(c[2]==="tackle"||c[2]==="risk")m.opponent++;
+  game.coach=clamp(game.coach-2);
+  addNews("Your match decision did not work out this time.");
+ }
+ if(m.stage===2){
+  m.done=true;
+  game.rating=clamp(Math.round(m.rating*10)/10);
+  game.coach=clamp(game.coach+(game.rating>=7?4:-3));
+  if(game.rating>=7)game.team=clamp(game.team+3);
+ }else m.stage++;
+ renderMatch();render();
+}
+function finishMatch(){
+ let m=game.match;
+ if(m.score>m.opponent)addNews("Your team won the match "+m.score+"-"+m.opponent+".");
+ else if(m.score===m.opponent)addNews("Your match ended in a "+m.score+"-"+m.opponent+" draw.");
+ else addNews("Your team lost "+m.score+"-"+m.opponent+".");
+ game.match=null;
+ document.getElementById("matchContent").innerHTML='<div class="card"><h3>Match complete</h3><p>Ready for your next challenge?</p><button class="primary" onclick="startMatch()">Play another match</button></div>';
+ render();
+}
+function playTournament(){
+ if(!spend(90,25))return;
+ let teams=["Harbor FC","Riverside United","Metro City","Capital FC","Royal Athletic"];
+ let lines=[];
+ for(let i=0;i<3;i++){
+  let a=teams[Math.floor(Math.random()*teams.length)],b=teams[Math.floor(Math.random()*teams.length)];
+  while(b===a)b=teams[Math.floor(Math.random()*teams.length)];
+  let x=Math.floor(Math.random()*4),y=Math.floor(Math.random()*4);
+  lines.push(`${a} ${x} - ${y} ${b}`);
+ }
+ game.tournamentRound++;
+ let my=Math.random()*100<ovr();
+ let result=my?"You won your tournament match!":"You lost your tournament match.";
+ lines.unshift("Your club: "+result);
+ document.getElementById("tournamentResults").innerHTML='<div class="card"><h3>Round '+game.tournamentRound+' Results</h3>'+lines.map(x=>`<p>${escapeText(x)}</p>`).join("")+'</div>';
+ lines.forEach(x=>addNews("Tournament result: "+x));
+ render();
+}
 render();
 </script>
-</body></html>
+</body>
+</html>
